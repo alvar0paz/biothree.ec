@@ -5,7 +5,7 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {Button} from '~/components/marketing/Button';
 import {useAside} from '~/components/Aside';
 import {NAV} from '~/data/copy';
-import biothreeLogo from '~/assets/biothree1.png';
+import biothreeLogo from '~/assets/biothree/marca-2026.webp';
 
 type HeaderProps = {
   cart: Promise<CartApiQueryFragment | null>;
@@ -129,8 +129,8 @@ export function Header({cart}: HeaderProps) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b border-line bg-background">
-      <div className="bt-container grid h-16 grid-cols-[auto_1fr_auto] items-center">
+    <header className="bt-brand-header sticky top-0 z-50 h-20">
+      <div className="bt-container grid h-20 grid-cols-[auto_1fr_auto] items-center">
         {/* Logo + grouped nav (left) */}
         <div className="flex items-center">
           <Link
@@ -142,7 +142,9 @@ export function Header({cart}: HeaderProps) {
             <img
               src={biothreeLogo}
               alt="Biothree"
-              className="h-[30px] w-auto"
+              className="bt-logo"
+              width="595"
+              height="91"
             />
           </Link>
 
@@ -198,7 +200,7 @@ export function Header({cart}: HeaderProps) {
         {open && (
           <motion.nav
             id="mobile-menu"
-            className="overflow-hidden border-t border-line bg-background md:hidden"
+            className="bt-mobile-menu overflow-hidden border-t border-line md:hidden"
             initial={reduceMotion ? false : {opacity: 0, y: -6}}
             animate={{opacity: 1, y: 0}}
             exit={reduceMotion ? {opacity: 1} : {opacity: 0, y: -6}}

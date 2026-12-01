@@ -13,48 +13,27 @@ export const COMMERCIAL_COMPANY = {
 
 // Assets live in app/assets/biothree and are bundled through Vite, so they get
 // hashed/cached URLs. Import them here once and reference via ASSETS everywhere.
-import probioticChain from '~/assets/biothree/probiotic-chain.png';
-import probioticRods from '~/assets/biothree/probiotic-rods.png';
-import probioticCells from '~/assets/biothree/probiotic-cells.png';
-import iconDigestion from '~/assets/biothree/icon-digestion.png';
-import iconRoutine from '~/assets/biothree/icon-routine.png';
-import iconBalance from '~/assets/biothree/icon-balance.png';
-import productTabletas from '~/assets/biothree/tabletas-empaque-actual.png';
-import productSobres from '~/assets/biothree/sobres-empaque-actual.png';
-import scienceBg from '~/assets/biothree/science-bg.webp';
+import productTabletas from '~/assets/biothree/tabletas-2026.webp';
+import productSobres from '~/assets/biothree/sobres-2026.webp';
 
 export const ASSETS = {
-  probioticChain,
-  probioticRods,
-  probioticCells,
-  iconDigestion,
-  iconRoutine,
-  iconBalance,
   productTabletas,
   productSobres,
-  scienceBg,
 } as const;
-
-// Every abstract "bacteria" illustration available, for the hero to cycle through.
-export const heroBacteria = [
-  ASSETS.probioticCells,
-  ASSETS.probioticRods,
-  ASSETS.probioticChain,
-];
 
 // Ciencia and FAQ live on the same page, so they share one nav entry.
 export const NAV = [
-  {label: 'Producto', href: '/productos'},
+  {label: 'Presentaciones', href: '/productos'},
   {label: 'Ciencia', href: '/ciencia'},
   {label: 'Blog', href: '/blogs/ciencia-intestinal'},
 ] as const;
 
 export const hero = {
-  title: 'Conoce BIO-THREE. Decide con información clara.',
+  title: 'Vive a plenitud.',
   subtitle:
-    'Conoce la formulación japonesa de BIO-THREE, compara sus presentaciones y consulta la información que necesitas para evaluar tu compra.',
-  primaryCta: 'Comprar Biothree',
-  secondaryCta: 'Conocer la evidencia',
+    'Probióticos de origen japonés. Descubre BIO-THREE en tabletas y polvo, y conoce el cuidado intestinal con información clara.',
+  primaryCta: 'Elige tu presentación',
+  secondaryCta: 'Conoce la fórmula',
   // Spec-sheet entries under the hero CTAs (label + value), instead of a
   // generic dotted strip. The commercial operator is identified in the footer.
   facts: [
@@ -71,26 +50,23 @@ export const benefits = {
       title: 'Tres tipos de bacterias',
       description:
         'La fórmula reúne bacterias sacarolíticas, lácticas y productoras de butirato.',
-      icon: ASSETS.iconDigestion,
     },
     {
       title: 'Ciencia en contexto',
       description:
         'Conoce qué se ha investigado y qué límites tienen los resultados.',
-      icon: ASSETS.iconBalance,
     },
     {
       title: 'Dos presentaciones',
       description:
         'Tabletas y sobres con indicaciones propias que puedes consultar en el empaque.',
-      icon: ASSETS.iconRoutine,
     },
   ],
 };
 
 export const productPreview = {
   eyebrow: 'Producto',
-  title: 'Una fórmula japonesa. Dos presentaciones.',
+  title: 'Dos formas de elegir BIO-THREE.',
   subtitle:
     'BIO-THREE está disponible en tabletas y sobres. Compara los formatos y revisa las indicaciones de cada presentación.',
   cta: 'Consultar por Instagram',
@@ -135,14 +111,14 @@ export const faqPreview = {
 };
 
 export const finalCta = {
-  title: 'Compara las presentaciones de BIO-THREE.',
+  title: 'Tu próxima elección empieza aquí.',
   cta: 'Comprar Biothree',
   note: 'Disponible en tabletas y sobres',
 };
 
 export const productosPage = {
   eyebrow: 'Producto',
-  heroTitle: 'Una fórmula japonesa. Dos presentaciones.',
+  heroTitle: 'Dos formas de elegir BIO-THREE.',
   heroSubtitle:
     'Conoce BIO-THREE en tabletas y sobres. Compara sus formatos, consulta los precios y revisa la información de uso antes de elegir.',
   comparisonTitle: 'Compara las presentaciones',
@@ -166,17 +142,14 @@ export const cienciaPage = {
     {
       title: 'Una fórmula con tres tipos de bacterias',
       body: 'TOA describe BIO-THREE como una combinación de bacterias sacarolíticas, lácticas y productoras de butirato. Sus funciones explican el diseño de la fórmula; no garantizan un resultado individual.',
-      image: ASSETS.iconBalance,
     },
     {
       title: 'El butirato es una molécula',
       body: 'Algunas bacterias producen este ácido graso de cadena corta. Estudiar el butirato no equivale a demostrar un beneficio de cualquier producto que contenga bacterias capaces de producirlo.',
-      image: ASSETS.iconDigestion,
     },
     {
       title: 'La evidencia tiene un contexto',
       body: 'Antes de aplicar un resultado, hay que identificar la cepa, la preparación, la dosis y la población estudiada. Una evaluación de seguridad tampoco demuestra eficacia terapéutica.',
-      image: ASSETS.iconRoutine,
     },
   ],
   faqTitle: 'Preguntas frecuentes',
@@ -185,7 +158,7 @@ export const cienciaPage = {
 };
 
 export const footer = {
-  tagline: 'BIO-THREE en Ecuador. Información clara para elegir.',
+  tagline: 'Vive a plenitud. BIO-THREE en Ecuador.',
   // One flat row of links; the footer no longer has column headings.
   links: [
     {label: 'Productos', href: '/productos'},

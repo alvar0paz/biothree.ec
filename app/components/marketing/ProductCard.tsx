@@ -23,7 +23,7 @@ export function ProductCard({presentation}: {presentation: Presentation}) {
   const {open} = useAside();
   return (
     <article
-      className="bt-product-card"
+      className={`bt-product-card ${presentation.optionValue === 'Tabletas' ? 'bt-product-tablets' : 'bt-product-powder'}`}
       aria-labelledby={`product-${presentation.id}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pt-5">
@@ -36,12 +36,14 @@ export function ProductCard({presentation}: {presentation: Presentation}) {
         <img
           src={presentation.image}
           alt={`Frente del empaque de ${presentation.name}. ${presentation.format}.`}
+          width={presentation.optionValue === 'Tabletas' ? 1382 : 1807}
+          height={presentation.optionValue === 'Tabletas' ? 592 : 683}
           loading="lazy"
           decoding="async"
         />
       </div>
       <div className="bt-product-copy">
-        <p className="bt-note text-muted">Vista frontal del empaque</p>
+        <p className="bt-index-label">Hecho en Japón</p>
         <h3
           id={`product-${presentation.id}`}
           className="bt-product-title text-ink"
@@ -89,8 +91,17 @@ export function ProductCard({presentation}: {presentation: Presentation}) {
           ) : (
             <AddToCartButton
               lines={[{merchandiseId: variant.id, quantity: 1}]}
-              measurement={{currency: variant.price.currencyCode, value: Number(variant.price.amount),
-                items: [{item_id: variant.id.split('/').pop()!, price: Number(variant.price.amount), quantity: 1}]}}
+              measurement={{
+                currency: variant.price.currencyCode,
+                value: Number(variant.price.amount),
+                items: [
+                  {
+                    item_id: variant.id.split('/').pop()!,
+                    price: Number(variant.price.amount),
+                    quantity: 1,
+                  },
+                ],
+              }}
               onSuccess={() => open('cart')}
               className={buttonClasses({className: 'w-full'})}
               analytics={{

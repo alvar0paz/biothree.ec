@@ -31,7 +31,7 @@ export default function Productos() {
   return (
     <div className="biothree">
       {/* Hero */}
-      <section className="relative overflow-hidden">
+      <section className="bt-page-heading relative overflow-hidden">
         <div className="bt-container bt-hero relative z-10">
           <div className="flex max-w-[720px] flex-col items-start gap-4">
             <SectionLabel>{productosPage.eyebrow}</SectionLabel>
@@ -44,7 +44,7 @@ export default function Productos() {
       </section>
 
       {/* Shared purchase presentations, on the warm band. */}
-      <section className="bt-band">
+      <section className="bt-band bt-shop-section">
         <div className="bt-container bt-section-compact">
           <h2 className="sr-only">Presentaciones</h2>
           <ProductGrid presentations={presentations} />

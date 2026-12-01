@@ -31,8 +31,7 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
       {/* Shipping and taxes are calculated at checkout — saying so here
           prevents the "why did the total change?" drop-off. */}
       <p className="bt-note pb-3 text-muted">
-        Envío e impuestos se calculan al finalizar la compra. Pagas con
-        tarjeta de crédito o débito a través de PayPhone.
+        Revisa el envío, los impuestos y el método de pago al finalizar la compra.
       </p>
       <CartDiscounts discountCodes={cart?.discountCodes} layout={layout} />
       {/* Gift cards aren't sold here, so the drawer skips the field. The full

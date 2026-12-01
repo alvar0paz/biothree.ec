@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-01",
+  "availability": "Owner confirms both new packages ready for customer orders.",
+  "method": "Exact front-panel and logo extractions from supplied PDFs. Lossless WebP exports; favicon cropped from the source logo PDF. No generated product or logo.",
+  "sources": [
+    "BIO-THREE_Tabletas_funda.pdf",
+    "BIO-THREE_Polvo_funda.pdf"
+  ],
+  "assets": [
+    {
+      "path": "app/assets/biothree/tabletas-2026.webp",
+      "sha256": "37b1b1049b714c5f940311e623892ea9a9c75762d47a8a7e5278302388420e5f"
+    },
+    {
+      "path": "app/assets/biothree/sobres-2026.webp",
+      "sha256": "9a890333f9a5534825197db3dc8db46e6c8a78d0134cfc174176c701cf1e2ca0"
+    },
+    {
+      "path": "app/assets/biothree/marca-2026.webp",
+      "sha256": "fbfdb3cb659f7eec1d4e2f9526d99b4f98ae6d88fae6e9691ddd674ad9ba9cf3"
+    },
+    {
+      "path": "app/assets/biothree/favicon-2026.png",
+      "sha256": "01ea16707363382b0e95e4921c4f3ed1262ecb0199b6fa2fbb803018cee0b0de"
+    }
+  ]
+}

@@ -1,73 +1,81 @@
-import {useEffect, useState} from 'react';
-import {AnimatePresence, motion, useReducedMotion} from 'framer-motion';
+import {Link} from 'react-router';
 import {Button} from './Button';
-import {hero, heroBacteria} from '~/data/copy';
+import {hero, ASSETS} from '~/data/copy';
 
 export function Hero() {
-  const [index, setIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    if (reduceMotion !== false) return;
-
-    const timer = window.setInterval(() => {
-      if (document.visibilityState !== 'visible') return;
-      setIndex((current) => (current + 1) % heroBacteria.length);
-    }, 1600);
-
-    return () => window.clearInterval(timer);
-  }, [reduceMotion]);
-
   return (
-    <section>
-      <div className="bt-container bt-hero grid items-center gap-10 md:grid-cols-[1.15fr_1fr] md:gap-12">
-        <div className="flex flex-col items-start gap-6">
-          <h1 className="bt-h1 text-ink">{hero.title}</h1>
-          <p className="bt-lead text-muted">{hero.subtitle}</p>
+    <section className="bt-brand-hero">
+      <div className="bt-container bt-brand-hero-grid">
+        <div className="bt-brand-hero-copy">
+          <p className="bt-origin">
+            <span aria-hidden="true" /> Hecho en Japón
+          </p>
+          <h1 className="bt-brand-title">
+            Vive a<br />
+            <span>plenitud.</span>
+          </h1>
+          <p className="bt-lead">{hero.subtitle}</p>
           <div className="flex flex-wrap items-center gap-3">
             <Button href="/productos" size="lg">
               {hero.primaryCta}
             </Button>
-            <Button href="/ciencia" variant="secondary" size="lg">
-              {hero.secondaryCta}
-            </Button>
+            <Link className="bt-text-link" to="/ciencia">
+              {hero.secondaryCta} <span aria-hidden="true">↗</span>
+            </Link>
           </div>
-          {/* The product's spec sheet in three entries; it replaces the
-              generic "a · b · c" strip and needs no rule to separate it. */}
-          <dl className="bt-facts mt-4">
-            {hero.facts.map((fact) => (
-              <div key={fact.label} className="bt-fact">
-                <dt className="bt-index-label">{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="bt-hero-signature">
+            Tres cepas. Dos presentaciones.
+            <br />
+            BIO-THREE en Ecuador.
+          </p>
         </div>
-        <div className="bt-hero-art" aria-hidden="true">
-          {reduceMotion ? (
-            <img src={heroBacteria[0]} alt="" decoding="async" />
-          ) : (
-            <motion.div
-              className="grid w-full"
-              animate={{y: [0, -6, 0]}}
-              transition={{duration: 5, repeat: Infinity, ease: 'easeInOut'}}
-            >
-              <AnimatePresence initial={false} mode="wait">
-                <motion.img
-                  key={index}
-                  src={heroBacteria[index]}
-                  alt=""
-                  decoding="async"
-                  className="select-none"
-                  initial={{opacity: 0, scale: 0.96}}
-                  animate={{opacity: 1, scale: 1}}
-                  exit={{opacity: 0, scale: 0.98}}
-                  transition={{duration: 0.4, ease: [0.2, 0.7, 0.3, 1]}}
-                />
-              </AnimatePresence>
-            </motion.div>
-          )}
+        <div
+          className="bt-hero-packs"
+          aria-label="Las dos presentaciones de BIO-THREE"
+        >
+          <Link
+            to="/productos#product-biothree-tabletas"
+            className="bt-hero-pack"
+          >
+            <img
+              src={ASSETS.productTabletas}
+              alt="BIO-THREE Tabletas: empaque violeta y menta, 42 tabletas."
+              width="1382"
+              height="592"
+              loading="eager"
+            />
+            <span>
+              <strong>En tabletas.</strong>
+              <span>
+                42 tabletas <span aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </Link>
+          <Link
+            to="/productos#product-biothree-sobres"
+            className="bt-hero-pack"
+          >
+            <img
+              src={ASSETS.productSobres}
+              alt="BIO-THREE Polvo: empaque lavanda y amarillo, 21 sobres."
+              width="1807"
+              height="683"
+              loading="eager"
+            />
+            <span>
+              <strong>En polvo.</strong>
+              <span>
+                21 sobres <span aria-hidden="true">↗</span>
+              </span>
+            </span>
+          </Link>
         </div>
+      </div>
+      <div className="bt-hero-baseline bt-container">
+        <span>Una nueva mirada al cuidado intestinal.</span>
+        <a href="#formula">
+          Conoce BIO-THREE <span aria-hidden="true">↓</span>
+        </a>
       </div>
     </section>
   );

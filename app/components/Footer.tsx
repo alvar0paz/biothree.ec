@@ -1,6 +1,6 @@
 import {Link} from 'react-router';
 import {COMMERCIAL_COMPANY, footer} from '~/data/copy';
-import biothreeLogo from '~/assets/biothree1.png';
+import biothreeLogo from '~/assets/biothree/marca-2026.webp';
 
 function FooterLink({href, label}: {href: string; label: string}) {
   const isInternal = href.startsWith('/');
@@ -28,7 +28,7 @@ function FooterLink({href, label}: {href: string; label: string}) {
  */
 export function Footer() {
   return (
-    <footer className="bt-band mt-auto">
+    <footer className="bt-brand-footer mt-auto">
       <div className="bt-container py-10 md:py-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-12">
           <div className="flex flex-col gap-3">
@@ -38,7 +38,13 @@ export function Footer() {
               className="inline-flex self-start"
               aria-label="Biothree, inicio"
             >
-              <img src={biothreeLogo} alt="" className="h-6 w-auto" />
+              <img
+                src={biothreeLogo}
+                alt=""
+                className="bt-logo"
+                width="595"
+                height="91"
+              />
             </Link>
             <p className="bt-note max-w-[34ch] text-muted">{footer.tagline}</p>
           </div>

@@ -2,22 +2,22 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #ffffff;
+  --color-background: #f6f5fd;
   --color-surface: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #5f5f5f;
-  --color-line: #e6e1d8;
-  --color-hairline: #ede9e1;
-  --color-purple: #3e20e6;
-  --color-purple-dark: #240b85;
-  --color-purple-soft: #ece8ff;
-  --color-cream: #fff9ec;
-  --font-sans: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
-  --font-tight: 'Inter Tight', 'Inter', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --color-ink: #003057;
+  --color-muted: #465974;
+  --color-line: #c2bbda;
+  --color-hairline: #dcd6ed;
+  --color-purple: #4914ee;
+  --color-purple-dark: #2d01a5;
+  --color-purple-soft: #dcd6fd;
+  --color-cream: #f6f5fd;
+  --font-sans: 'Avenir Next', Avenir, Figtree, system-ui, sans-serif;
+  --font-tight: 'Avenir Next', Avenir, Figtree, system-ui, sans-serif;
+  --font-mono: 'Avenir Next', Avenir, Figtree, system-ui, sans-serif;
   --radius-detail: 6px;
-  --radius-control: 10px;
-  --radius-card: 16px;
+  --radius-control: 6px;
+  --radius-card: 0px;
 }
 :root {
   --bt-space-1: 4px;
@@ -40,7 +40,7 @@
     font-family: var(--font-sans);
   }
   .bt-container {
-    width: min(100% - 48px, 1160px);
+    width: min(100% - 64px, 1280px);
     margin-inline: auto;
   }
   .bt-container-narrow {
@@ -61,7 +61,7 @@
   .bt-h3,
   .bt-product-title {
     font-family: var(--font-tight);
-    font-weight: 500;
+    font-weight: 700;
     margin: 0;
   }
   .bt-h1 {
@@ -623,5 +623,388 @@
   .bt-article-section p {
     line-height: 1.75;
     overflow-wrap: anywhere;
+  }
+}
+
+/* BIO-THREE · December 2026 identity. Source packaging remains unmodified. */
+@layer components {
+  .bt-brand-header,
+  .bt-brand-footer,
+  .bt-mobile-menu {
+    background: #cbc2fb;
+  }
+  .bt-brand-header {
+    border-bottom: 1px solid rgb(45 1 165 / 0.15);
+  }
+  .bt-logo {
+    width: 218px;
+    height: auto;
+    border-radius: 0;
+    display: block;
+  }
+  .bt-brand-hero {
+    background: #cbc2fb;
+    overflow: hidden;
+  }
+  .bt-brand-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 104px);
+    align-items: center;
+    padding-block: 68px 64px;
+  }
+  .bt-brand-hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .bt-origin {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+  }
+  .bt-origin > span {
+    width: 9px;
+    height: 9px;
+    background: #e4002b;
+    border-radius: 50%;
+  }
+  .bt-brand-title {
+    font-size: clamp(72px, 8vw, 120px);
+    line-height: 0.97;
+    letter-spacing: -0.065em;
+    font-weight: 800;
+    color: #2d01a5;
+  }
+  .bt-brand-title span {
+    font-weight: 400;
+  }
+  .bt-brand-hero .bt-lead {
+    font-size: 19px;
+    max-width: 33ch;
+  }
+  .bt-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    min-height: 44px;
+    border-bottom: 1px solid currentColor;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .bt-text-link:hover {
+    text-decoration: none;
+    color: #2d01a5;
+  }
+  .bt-hero-signature {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .bt-hero-packs {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .bt-hero-pack {
+    display: block;
+  }
+  .bt-hero-pack:hover {
+    text-decoration: none;
+  }
+  .bt-hero-pack img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+  .bt-hero-pack > span {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  .bt-hero-pack strong {
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  .bt-hero-pack > span > span {
+    display: flex;
+    gap: 24px;
+  }
+  .bt-hero-baseline {
+    padding-block: 23px;
+    border-top: 1px solid rgb(45 1 165 / 0.2);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 13px;
+  }
+  .bt-hero-baseline a {
+    display: inline-flex;
+    gap: 24px;
+  }
+  .bt-section-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 64px;
+  }
+  .bt-strains {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    margin-top: 56px;
+  }
+  .bt-strain {
+    border-top: 1px solid var(--color-line);
+    padding-top: 16px;
+  }
+  .bt-strain-index {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .bt-strain > svg {
+    display: block;
+    width: min(100%, 260px);
+    height: 218px;
+    margin: 8px auto 12px;
+  }
+  .bt-strain h3 {
+    color: var(--color-ink);
+    font-size: 23px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .bt-strain h3 span {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bt-strain-lilac {
+    color: #8d7eff;
+  }
+  .bt-strain-coral {
+    color: #ff8a75;
+  }
+  .bt-strain-gold {
+    color: #f6c453;
+  }
+  .bt-strain-gold > svg {
+    width: 200px;
+  }
+  .bt-shop-section {
+    --color-ink: #fff;
+    --color-muted: #dcd6fd;
+    background: #2d01a5;
+    color: white;
+  }
+  .bt-shop-section .bt-h2,
+  .bt-shop-section .bt-lead,
+  .bt-shop-section .bt-index-label,
+  .bt-shop-section .bt-index-number {
+    color: #fff;
+  }
+  .bt-product-grid {
+    gap: 48px;
+  }
+  .bt-product-card {
+    --color-ink: #003057;
+    --color-muted: #465974;
+    color: var(--color-ink);
+    background: #f6f5fd;
+    padding: 12px 32px 32px;
+    border-top: 6px solid #2ed9a3;
+  }
+  .bt-product-powder {
+    border-top-color: #ffc233;
+  }
+  .bt-product-card .bt-index-label {
+    color: var(--color-muted);
+  }
+  .bt-product-stage {
+    background: transparent;
+    height: clamp(160px, 20vw, 260px);
+    margin-block: 12px;
+  }
+  .bt-product-stage img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    border-radius: 0;
+  }
+  .bt-product-title {
+    font-weight: 700;
+  }
+  .bt-product-price-slot {
+    font-weight: 600;
+  }
+  .bt-product-purchase {
+    border-color: var(--color-line);
+  }
+  .bt-product-detail .product-image {
+    background: #dcd6fd;
+    border-radius: 0;
+    padding: 24px;
+  }
+  .bt-page-heading {
+    background: #dcd6fd;
+  }
+  .bt-science-section {
+    background: #dcd6fd;
+  }
+  .bt-science-mark {
+    width: 190px;
+    color: #8d7eff;
+  }
+  .bt-science-icon svg {
+    width: 96px;
+    height: 96px;
+    color: #8d7eff;
+  }
+  .bt-reading-section {
+    background: #fff;
+  }
+  .bt-final-section {
+    --color-ink: #fff;
+    --color-muted: #dcd6fd;
+    background: #2d01a5;
+    color: #fff;
+  }
+  .bt-final-section .bt-h2,
+  .bt-final-section .bt-note {
+    color: #fff;
+  }
+  .bt-final-section .bt-btn {
+    background: #dcd6fd;
+    border-color: #dcd6fd;
+    color: #2d01a5;
+  }
+  .bt-final-section .bt-btn:hover {
+    background: white;
+    border-color: white;
+  }
+  .bt-btn {
+    font-weight: 600;
+  }
+  .bt-h2 {
+    letter-spacing: -0.045em;
+    font-size: clamp(32px, 3.7vw, 52px);
+  }
+  .bt-microbial-ring {
+    transform-origin: 120px 100px;
+    animation: bt-orbit 40s linear infinite;
+  }
+  @keyframes bt-orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (max-width: 1023px) {
+    .bt-brand-hero-grid {
+      gap: 36px;
+    }
+    .bt-logo {
+      width: 184px;
+    }
+    .bt-brand-title {
+      font-size: 80px;
+    }
+    .bt-product-card {
+      padding-inline: 24px;
+    }
+  }
+  @media (max-width: 767px) {
+    .bt-container {
+      width: calc(100% - 40px);
+    }
+    .bt-brand-hero-grid {
+      grid-template-columns: 1fr;
+      padding-block: 40px 32px;
+      gap: 36px;
+    }
+    .bt-brand-hero-copy {
+      gap: 22px;
+    }
+    .bt-brand-title {
+      font-size: clamp(70px, 17vw, 100px);
+    }
+    .bt-brand-hero .bt-lead {
+      max-width: 37ch;
+      font-size: 18px;
+    }
+    .bt-hero-signature {
+      display: none;
+    }
+    .bt-hero-packs {
+      gap: 24px;
+    }
+    .bt-hero-pack > span {
+      margin-top: 8px;
+    }
+    .bt-hero-pack strong {
+      font-size: 18px;
+    }
+    .bt-hero-baseline > span {
+      max-width: 22ch;
+    }
+    .bt-hero-baseline a {
+      text-align: right;
+      gap: 12px;
+    }
+    .bt-section-intro {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .bt-strains {
+      gap: 20px;
+      grid-template-columns: 1fr;
+      margin-top: 36px;
+    }
+    .bt-strain {
+      display: grid;
+      grid-template-columns: 22px 96px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding-top: 20px;
+    }
+    .bt-strain > svg,
+    .bt-strain-gold > svg {
+      width: 96px;
+      height: 80px;
+      margin: 0;
+    }
+    .bt-strain h3 {
+      font-size: 19px;
+    }
+    .bt-strain h3 span {
+      margin-top: 3px;
+    }
+    .bt-product-grid {
+      gap: 32px;
+    }
+    .bt-product-stage {
+      height: auto;
+      min-height: 160px;
+      padding-block: 20px;
+    }
+    .bt-product-card {
+      padding-inline: 20px;
+    }
+    .bt-logo {
+      width: 180px;
+    }
+    .bt-science-mark {
+      width: 130px;
+    }
   }
 }

@@ -24,7 +24,7 @@ export default function AcercaDe() {
             Este sitio presenta BIO-THREE para uso humano en Ecuador, en sus
             dos presentaciones: tabletas y sobres.{' '}
             <a href={COMMERCIAL_COMPANY.url}>{COMMERCIAL_COMPANY.name}</a> es
-            la empresa matriz responsable de su comercialización en Ecuador.
+            una empresa responsable de su comercialización en Ecuador.
           </p>
           <p>
             El producto fue importado mediante una alianza entre Armijos

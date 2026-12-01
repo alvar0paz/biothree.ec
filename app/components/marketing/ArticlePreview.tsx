@@ -4,7 +4,7 @@ import {SectionLabel} from './SectionLabel';
 
 export function ArticlePreview() {
   return (
-    <section className="bt-band">
+    <section className="bt-reading-section">
       <div className="bt-container bt-section grid gap-8 md:grid-cols-[1fr_1.2fr] md:gap-24">
         <div className="flex flex-col items-start gap-4">
           <SectionLabel>Blog · Ciencia intestinal</SectionLabel>

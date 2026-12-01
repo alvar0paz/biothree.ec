@@ -1,3 +1,4 @@
+import {MicrobialShape} from '~/components/marketing/MicrobialShape';
 import {pageMeta} from '~/lib/seo';
 import {ArticlePreview} from '~/components/marketing/ArticlePreview';
 import {scienceSources} from '~/data/editorial';
@@ -24,7 +25,7 @@ export default function Ciencia() {
   return (
     <div className="biothree">
       {/* Hero with science background */}
-      <section className="relative overflow-hidden bg-background">
+      <section className="bt-page-heading relative overflow-hidden">
         <div className="bt-container bt-hero relative z-10">
           <div className="flex max-w-[720px] flex-col items-start gap-4">
             <SectionLabel>{cienciaPage.eyebrow}</SectionLabel>
@@ -43,16 +44,12 @@ export default function Ciencia() {
           Line icons only here, all the same size and panel treatment. */}
       <section>
         <div className="bt-container-narrow bt-section flex flex-col gap-6">
-          {cienciaPage.sections.map((s) => (
+          {cienciaPage.sections.map((s, index) => (
             <Reveal key={s.title}>
               <div className="bt-rule-block flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-8">
                 <div className="bt-science-icon">
-                  <img
-                    src={s.image}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
+                  <MicrobialShape
+                    kind={index === 0 ? 'chain' : index === 1 ? 'ring' : 'rod'}
                   />
                 </div>
                 <div className="flex flex-col gap-2">

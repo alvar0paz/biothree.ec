@@ -12,7 +12,7 @@ describe('current packaging selection', () => {
         {name: 'Presentación', value},
       ]);
       expect(presentation?.format).toContain(count);
-      expect(presentation?.image).toContain('empaque-actual');
+      expect(presentation?.image).toContain('-2026.webp');
     }
   });
   it('does not substitute a package for another product or an unknown variant', () => {

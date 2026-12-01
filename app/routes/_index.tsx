@@ -3,7 +3,7 @@ import {ArticlePreview} from '~/components/marketing/ArticlePreview';
 import {useLoaderData} from 'react-router';
 import type {Route} from './+types/_index';
 import {Hero} from '~/components/marketing/Hero';
-import {BenefitCard} from '~/components/marketing/BenefitCard';
+import {FormulaSection} from '~/components/marketing/FormulaSection';
 import {ProductGrid} from '~/components/marketing/ProductGrid';
 import {HowItWorks} from '~/components/marketing/HowItWorks';
 import {ScienceTeaser} from '~/components/marketing/ScienceTeaser';
@@ -12,7 +12,7 @@ import {FinalCTA} from '~/components/marketing/FinalCTA';
 import {SectionLabel} from '~/components/marketing/SectionLabel';
 import {Button} from '~/components/marketing/Button';
 import {Reveal} from '~/components/marketing/Reveal';
-import {benefits, productPreview, faqPreview} from '~/data/copy';
+import {productPreview, faqPreview} from '~/data/copy';
 import {faqs} from '~/data/faq';
 import {loadPresentations} from '~/lib/biothree';
 
@@ -39,31 +39,10 @@ export default function Homepage() {
     <div className="biothree">
       <Hero />
 
-      {/* Benefits — framed as benefits of the same single formula */}
-      <section>
-        <div className="bt-container bt-section bt-benefits">
-          <Reveal>
-            <div className="flex flex-col items-start gap-4">
-              <SectionLabel index="01">La fórmula</SectionLabel>
-              <h2 className="bt-h2 max-w-[700px] text-ink">{benefits.title}</h2>
-            </div>
-          </Reveal>
-          <div className="flex flex-col">
-            {benefits.cards.map((card) => (
-              <BenefitCard
-                key={card.title}
-                title={card.title}
-                description={card.description}
-                icon={card.icon}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <FormulaSection />
 
-      {/* Product — one formula, two presentations. The warm band marks
-          the purchase surface; the cards sit on it as white panels. */}
-      <section className="bt-band">
+      {/* Product — both current presentations, with live Shopify price and stock. */}
+      <section className="bt-band bt-shop-section">
         <div className="bt-container bt-section">
           <Reveal>
             <div className="flex flex-col items-start gap-4">
