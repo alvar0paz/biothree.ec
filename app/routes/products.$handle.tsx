@@ -13,6 +13,7 @@ import {
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
 import {PresentationImage} from '~/components/PresentationImage';
+import {SanitaryNotification} from '~/components/SanitaryNotification';
 import {getProductPresentation} from '~/lib/product-presentation';
 import {ProductForm} from '~/components/ProductForm';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -177,6 +178,9 @@ export default function Product() {
             productOptions={productOptions}
             selectedVariant={selectedVariant}
           />
+          {presentation && (
+            <SanitaryNotification notification={presentation.sanitaryNotification} />
+          )}
           <h2 className="bt-h3 border-t border-line pt-6">Descripción</h2>
           {presentation ? (
             <div className="bt-prose">

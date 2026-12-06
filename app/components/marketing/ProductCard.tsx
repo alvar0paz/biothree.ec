@@ -3,6 +3,7 @@ import {Link} from 'react-router';
 import {Button, buttonClasses} from './Button';
 import {StockBadge} from './StockBadge';
 import {AddToCartButton} from '~/components/AddToCartButton';
+import {SanitaryNotification} from '~/components/SanitaryNotification';
 import {useAside} from '~/components/Aside';
 import {productPreview} from '~/data/copy';
 import {shipping} from '~/data/shipping';
@@ -152,6 +153,7 @@ export function ProductCard({presentation}: {presentation: Presentation}) {
         >
           Consultar indicaciones de uso
         </Link>
+        <SanitaryNotification notification={presentation.sanitaryNotification} />
         <div className="mt-4 border-t border-line pt-4">
           <p className="bt-note text-muted">Envíos a todo el Ecuador</p>
           <Link

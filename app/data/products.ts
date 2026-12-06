@@ -26,6 +26,11 @@ export type Product = {
   idealFor: string;
   usage: string;
   format: string;
+  sanitaryNotification: {
+    number: string;
+    requestAuthorization: string;
+    issuanceCode: string;
+  };
 };
 
 export const products: Product[] = [
@@ -46,6 +51,11 @@ export const products: Product[] = [
     idealFor: 'Si prefieres tabletas',
     usage: 'Según las indicaciones del empaque',
     format: 'Caja con 42 tabletas en blíster',
+    sanitaryNotification: {
+      number: '20835-ALE-0123',
+      requestAuthorization: '16850727202300000002P',
+      issuanceCode: 'UXIJZ86LLIO7930',
+    },
   },
   {
     id: 'biothree-sobres',
@@ -64,5 +74,10 @@ export const products: Product[] = [
     idealFor: 'Si prefieres polvo oral',
     usage: 'Según las indicaciones del empaque',
     format: 'Caja con 21 sobres de polvo oral',
+    sanitaryNotification: {
+      number: '20837-ALE-0123',
+      requestAuthorization: '16850727202300000001P',
+      issuanceCode: 'QKMDK84AIZC5129',
+    },
   },
 ];
