@@ -1,11 +1,12 @@
+import {Money} from '@shopify/hydrogen';
 import {pageMeta} from '~/lib/seo';
-import {useLoaderData} from 'react-router';
+import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/productos';
 import {ProductGrid} from '~/components/marketing/ProductGrid';
 import {ProductDetails} from '~/components/marketing/ProductDetails';
 import {ShippingInfo} from '~/components/marketing/ShippingInfo';
 import {SectionLabel} from '~/components/marketing/SectionLabel';
-import {Reveal} from '~/components/marketing/Reveal';
+import {shipping} from '~/data/shipping';
 import {productosPage} from '~/data/copy';
 import {loadPresentations} from '~/lib/biothree';
 
@@ -30,101 +31,70 @@ export default function Productos() {
 
   return (
     <div className="biothree">
-      {/* Hero */}
-      <section className="bt-page-heading relative overflow-hidden">
-        <div className="bt-container bt-hero relative z-10">
-          <div className="flex max-w-[720px] flex-col items-start gap-4">
-            <SectionLabel>{productosPage.eyebrow}</SectionLabel>
+      <section className="bt-page-heading">
+        <div className="bt-container bt-section-compact grid items-center gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-x-16">
+          <div className="flex flex-col items-start gap-3">
+            <SectionLabel index="01">{productosPage.eyebrow}</SectionLabel>
             <h1 className="bt-h1 text-ink">{productosPage.heroTitle}</h1>
-            <p className="bt-lead max-w-[600px] text-muted">
-              {productosPage.heroSubtitle}
-            </p>
           </div>
+
+          <nav
+            aria-label="Ver precios y elegir presentación"
+            className="grid grid-cols-2 gap-4 sm:gap-6 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          >
+            {presentations.map(({id, tagline, image, format, variant}) => (
+              <Link
+                key={id}
+                to={`#product-${id}`}
+                className="group flex min-w-0 flex-col items-start border-b border-ink/30 pb-3 text-ink hover:border-purple"
+              >
+                <img
+                  src={image}
+                  alt=""
+                  className="mb-3 aspect-[2.4] w-full object-contain object-left-bottom"
+                />
+                <span className="flex w-full items-baseline justify-between gap-1 text-xl font-bold group-hover:underline">
+                  <span>
+                    <span className="sr-only">Ver </span>
+                    {tagline}
+                  </span>
+                  <span aria-hidden="true" className="text-base">
+                    ↓
+                  </span>
+                </span>
+                <span className="mb-3 mt-1 text-sm text-muted">{format}</span>
+                <span className="mt-auto flex flex-wrap items-baseline gap-x-1.5">
+                  {variant ? (
+                    <>
+                      <span className="bt-price font-semibold">
+                        <Money as="span" data={variant.price} />
+                      </span>
+                      <span className="text-sm text-muted">por caja</span>
+                    </>
+                  ) : (
+                    <span className="text-sm">Consultar disponibilidad</span>
+                  )}
+                </span>
+                {variant && !variant.availableForSale && (
+                  <span className="text-sm text-muted">Agotado</span>
+                )}
+              </Link>
+            ))}
+          </nav>
+
+          <Link
+            to="#envios"
+            className="inline-flex min-h-11 max-w-fit items-center text-sm text-ink underline underline-offset-4"
+          >
+            {shipping.promotion}
+          </Link>
         </div>
       </section>
 
-      {/* Shared purchase presentations, on the warm band. */}
       <section className="bt-band bt-shop-section">
         <div className="bt-container bt-section-compact">
-          <h2 className="sr-only">Presentaciones</h2>
+          <h2 className="sr-only">Detalles de cada presentación</h2>
           <ProductGrid presentations={presentations} />
-        </div>
-      </section>
-
-      {/* Comparison of the two presentations */}
-      <section>
-        <div className="bt-container bt-section">
-          <Reveal>
-            <div className="flex flex-col items-start gap-4">
-              <SectionLabel index="01">Comparativa</SectionLabel>
-              <h2 className="bt-h2 text-ink">
-                {productosPage.comparisonTitle}
-              </h2>
-            </div>
-          </Reveal>
-
-          {/* Desktop table */}
-          <div className="mt-8 hidden border-y border-hairline md:block">
-            <table className="w-full border-collapse text-left">
-              <thead>
-                <tr className="border-b border-hairline">
-                  {productosPage.comparisonHeaders.map((header) => (
-                    <th key={header} className="bt-index-label px-6 py-4">
-                      {header}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {presentations.map((product) => (
-                  <tr
-                    key={product.id}
-                    className="border-b border-hairline last:border-0"
-                  >
-                    <td className="bt-h3 px-6 py-5 text-ink">{product.name}</td>
-                    <td className="bt-p px-6 py-5 text-muted">
-                      {product.idealFor}
-                    </td>
-                    <td className="bt-p px-6 py-5 text-muted">
-                      {product.usage}
-                    </td>
-                    <td className="bt-p px-6 py-5 text-muted">
-                      {product.format}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile stacked cards */}
-          <div className="mt-8 flex flex-col gap-4 md:hidden">
-            {presentations.map((product) => (
-              <div key={product.id} className="bt-rule-block">
-                <h3 className="bt-h3 text-ink">{product.name}</h3>
-                <dl className="pt-3 flex flex-col gap-2.5">
-                  <div className="bt-spec-row">
-                    <dt className="bt-index-label">Preferencia de formato</dt>
-                    <dd className="bt-p text-left text-muted">
-                      {product.idealFor}
-                    </dd>
-                  </div>
-                  <div className="bt-spec-row">
-                    <dt className="bt-index-label">Indicaciones</dt>
-                    <dd className="bt-p text-left text-muted">
-                      {product.usage}
-                    </dd>
-                  </div>
-                  <div className="bt-spec-row">
-                    <dt className="bt-index-label">Formato</dt>
-                    <dd className="bt-p text-left text-muted">
-                      {product.format}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

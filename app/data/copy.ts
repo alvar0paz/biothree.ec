@@ -117,18 +117,8 @@ export const finalCta = {
 };
 
 export const productosPage = {
-  eyebrow: 'Producto',
-  heroTitle: 'Dos formas de elegir BIO-THREE.',
-  heroSubtitle:
-    'Conoce BIO-THREE en tabletas y sobres. Compara sus formatos, consulta los precios y revisa la información de uso antes de elegir.',
-  comparisonTitle: 'Compara las presentaciones',
-  comparisonHeaders: [
-    'Presentación',
-    'Preferencia de formato',
-    'Indicaciones',
-    'Formato',
-  ],
-  buyCta: 'Consultar por Instagram',
+  eyebrow: 'Presentaciones',
+  heroTitle: 'Elige tu presentación.',
   disclaimer:
     'Biothree es un suplemento alimenticio. No es un medicamento. No está destinado a diagnosticar, tratar, curar ni prevenir enfermedades.',
 };

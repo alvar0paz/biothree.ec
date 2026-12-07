@@ -22,7 +22,7 @@ export type Product = {
    * this presentation's variant. Must match the admin exactly (case-insensitive).
    */
   optionValue: string;
-  // Used by the presentation comparison table on /productos.
+  // Format and use details shown to shoppers choosing a presentation.
   idealFor: string;
   usage: string;
   format: string;

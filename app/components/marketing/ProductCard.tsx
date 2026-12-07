@@ -47,7 +47,7 @@ export function ProductCard({presentation}: {presentation: Presentation}) {
         <p className="bt-index-label">Hecho en Japón</p>
         <h3
           id={`product-${presentation.id}`}
-          className="bt-product-title text-ink"
+          className="bt-product-title scroll-mt-24 text-ink"
         >
           {presentation.name}
         </h3>

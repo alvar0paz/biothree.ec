@@ -98,3 +98,24 @@ describe.each(['/', '/productos'])('Product cards on %s', (path) => {
     expect(html).not.toContain('instagram.com');
   });
 });
+
+it('shows each Shopify price in the catalog link to its own purchase card', async () => {
+  const prices = ['12.34', '56.78'];
+  const items = presentations.map((item, index) => ({
+    ...item,
+    variant: {
+      ...item.variant!,
+      price: {...item.variant!.price, amount: prices[index]},
+    },
+  }));
+  const html = await renderPage('/productos', items);
+  for (const [index, item] of items.entries()) {
+    const anchor = `product-${item.id}`;
+    const linkStart = html.indexOf(`href="/productos#${anchor}"`);
+    expect(linkStart).toBeGreaterThan(-1);
+    expect(html.slice(linkStart, html.indexOf('</a>', linkStart))).toContain(
+      prices[index],
+    );
+    expect(html.indexOf(`id="${anchor}"`)).toBeGreaterThan(linkStart);
+  }
+});
